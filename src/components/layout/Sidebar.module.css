@@ -1,188 +1,206 @@
+/* ================================
+Sidebar Layout
+================================ */
 .sidebar {
-    position: fixed;
-    width: 250px;
-    height: 100%;
-    background-color: #f8faf4;
-    padding: 20px;
-    position: fixed;
-    transition: width 0.3s;
-    top: 0;
-    left: 0;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    
+position: fixed;
+top: 0;
+left: 0;
+width: 250px;
+height: 100vh;
+background-color: #f8faf4;
+padding: 16px 0;
+display: flex;
+flex-direction: column;
+transition: width 0.3s ease;
+box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
+overflow: hidden;
 }
+
 .sidebar.collapsed {
-    width: 80px;
+width: 80px;
 }
+
+/* ================================
+    Header / Logo
+================================ */
 .sidebarHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-    padding: 24px 20px;
+position: relative;
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 20px 20px 16px;
 }
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color:#2eb645;
-    font-size: 1.5em;
-    font-weight: bold;
-    margin-bottom: 30px;
-    text-align: center;
-}
-.logoIcon {
-    width: 32px;
-    height: 32px;
-    border-radius: 25px;
-    background-color: #2eb645;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: white;
-}
-.logoText {
-    font-size: 20px;        
-    font-weight: 700;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    background-image: linear-gradient(90deg, #11998e, #38ef74);
-}
+
+.logo,
 .logoCollapsed {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background-color: #2eb645;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    color: white;
-
+display: flex;
+align-items: center;
+gap: 10px;
 }
+
+.logoIcon {
+width: 34px;
+height: 34px;
+border-radius: 10px;
+background: linear-gradient(135deg, #11998e, #38ef74);
+display: flex;
+align-items: center;
+justify-content: center;
+color: #ffffff;
+font-weight: 700;
+}
+
+.logoText {
+font-size: 20px;
+font-weight: 700;
+background: linear-gradient(90deg, #11998e, #38ef74);
+-webkit-background-clip: text;
+background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+/* ================================
+    Collapse Button
+================================ */
 .collapseButton {
-    position: absolute;
-    right: -12px;
-    top: 20px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background-color: #2eb645;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    
+position: absolute;
+right: -12px;
+top: 24px;
+width: 26px;
+height: 26px;
+border-radius: 50%;
+background-color: #10b981;
+border: none;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #ffffff;
+transition: background-color 0.2s ease;
 }
+
 .collapseButton:hover {
-    background-color: #27a337;
-    color: white;
-    
+background-color: #059669;
 }
+
+/* ================================
+    Navigation Scroll Area
+================================ */
 .navScrollContainer {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 0;
-    scrollbar-width: thin;
-    scrollbar-color: #10b981 rgba(255, 255, 255, 0.2) transparent;
-}
-  /* Scrollbar styling */
-
-.nav::-webkit-scrollbar {
-    width: 6px;
+flex: 1;
+overflow-y: auto;
+padding: 8px 0;
+scrollbar-width: thin;
+scrollbar-color: #10b981 transparent;
 }
 
-.nav::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
+/* WebKit Scrollbar */
+.navScrollContainer::-webkit-scrollbar {
+width: 6px;
 }
-.navScrollConatiner::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(to bottom, #059669, #047857);
+
+.navScrollContainer::-webkit-scrollbar-thumb {
+background-color: #10b981;
+border-radius: 4px;
 }
+
+/* ================================
+    Navigation Links
+================================ */
 .nav {
-    width: 100%;
+width: 100%;
 }
+
 .navList {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+list-style: none;
+margin: 0;
+padding: 0;
 }
+
 .navItem {
-    margin: 4px 16px;
+margin: 4px 12px;
 }
+
 .navLink {
-    display: flex;
-    align-items: center;
-    padding: 10px 12px;
-    border-radius: 8px;
-    color: #374151;
-    text-decoration: none;
-    font-weight: 500;
-    transition: background-color 0.2s, color 0.2s;
-    position: relative;
-    overflow: hidden;
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 10px 14px;
+border-radius: 10px;
+text-decoration: none;
+font-weight: 500;
+color: #374151;
+transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+/* Hover */
 .navLink:hover {
-    background-color: #e0f2fe;
-    color: #0c4a6e;
+background-color: #ecfdf5;
+color: #047857;
 }
+
+/* Active */
 .navLink.active {
-    background-color: #bae6fd;
-    color: #10b981;
-    border-left: 3px solid #10b981
+background-color: #d1fae5;
+color: #047857;
+font-weight: 600;
 }
+
+/* Icon */
 .navIcon {
-    margin-right: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 24px;
-    position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+min-width: 24px;
+color: inherit;
 }
+
 .navLabel {
-    flex: 1;
+white-space: nowrap;
+}
+
+/* ================================
+    Footer / Logout
+================================ */
+.sidebarFooter {
+padding: 12px 12px;
+border-top: 1px solid #e5e7eb;
 }
 
 .logoutButton {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    width: 100%;
-    display: flex;
-    font-family: inherit;
-    font-size: inherit;
-    text-align: left;
-}
-.logoutButton:hover {
-    background-color: #fee2e2;
-    color: #991b1b;
-}
-.sidebarFooter {
-    padding: 20px 16px;
-    border-top: 1px solid #e5e7eb;
-    background: rgb(255,255,255,0.02);
+background: transparent;
+border: none;
+cursor: pointer;
+width: 100%;
+font-family: inherit;
+font-size: inherit;
+text-align: left;
 }
 
-/* Responsive Design */
+.logoutButton:hover {
+background-color: #fee2e2;
+color: #991b1b;
+}
+
+/* ================================
+    Responsive (Mobile)
+================================ */
 @media (max-width: 768px) {
-    .sidebar {
-        width: 70px;
-        transform: translate(-100%);
-        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
-    }
-    .sidebar.mobileOpen {
-        transform: translateX(0);
-    }
-    .sidebar:not(.collapsed) {
-        width: 260px;
-    }
-    .collapseButton {
-        display: none;
-    }
+.sidebar {
+    width: 70px;
+    transform: translateX(-100%);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar.mobileOpen {
+    transform: translateX(0);
+}
+
+.sidebar:not(.collapsed) {
+    width: 260px;
+}
+
+.collapseButton {
+    display: none;
+}
 }
