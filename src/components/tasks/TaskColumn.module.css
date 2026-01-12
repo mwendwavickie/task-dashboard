@@ -1,0 +1,89 @@
+.column {
+    background: #f9fafb;
+    border-radius: 16px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+    max-width: 320px;
+    height: 100%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.isOver {
+    background: #eef2ff;
+    outline: 2px dashed #6366f1;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+}
+.title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+}
+.count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #e5e7eb;
+    color: #374151;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.taskList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.emptyState {
+    flex: 1;
+    border-radius: 12px;
+    border: 1px dashed #d1d5db;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: #9ca3af;
+    font-size: 0.8rem;
+    text-align: center;
+}
+.emptyState svg {
+    font-size: 1.2rem;
+}
+
+.taskList::-webkit-scrollbar {
+    width: 6px;
+}
+.taskList::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 4px;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .column {
+    background: #111827;
+}
+
+[data-theme="dark"] .title {
+    color: #f9fafb;
+}
+
+[data-theme="dark"] .count {
+    background: #1f2937;
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .emptyState {
+    border-color: #374151;
+    color: #6b7280;
+}
