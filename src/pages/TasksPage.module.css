@@ -1,0 +1,80 @@
+.tasksPage {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+}
+.pageHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+}
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.actions {
+    display: flex;
+    gap: 0.75rem;
+}
+.primaryButton {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-weight: 600px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.primaryButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+}
+.boardWrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f1f5f9;
+    padding: 0.75rem;
+}
+
+/*Dark Mode */
+[data-theme="dark"] .tasksPage {
+background: linear-gradient(180deg, #0f172a, #020617);
+}
+
+[data-theme="dark"] .title {
+color: #f8fafc;
+}
+
+[data-theme="dark"] .subtitle {
+color: #94a3b8;
+}
+
+[data-theme="dark"] .boardWrapper {
+background: #020617;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tasksPage {
+    padding: 1rem;
+    }
+
+    .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    }
+
+    .primaryButton {
+    width: 100%;
+    }
+}
