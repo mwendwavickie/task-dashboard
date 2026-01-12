@@ -1,20 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import {FiCalendar, FiFlag, FiMove, FiTrash2} from 'react-icons/fi';
+import {FiCalendar, FiFlag, FiMove, FiTrash2, FiMoreVertical, FiEdit2,} from 'react-icons/fi';
+import { type Task } from '../../types/Task';
 import styles from './TaskCard.module.css';
 
 export type TaskPriority = 'low' | 'medium' | 'high';
 
-export interface Task {
-    id: string;
-    title: string;
-    description?: string;
-    dueDate?: string;
-    priority: TaskPriority;
+export interface Props {
+    task: Task;
+    onEdit: () => void;
+    onDelete: () => void;
 }
 
-const TaskCard: React.FC<{task: Task}> = ({ task }) => {
+const TaskCard: React.FC<Props> = ({ task, onEdit, onDelete }) => {
     const {
         attributes,
         listeners,
@@ -23,6 +22,19 @@ const TaskCard: React.FC<{task: Task}> = ({ task }) => {
         transition,
         isDragging,
     } = useSortable({ id: task.id });
+
+    const [openMenu, setOpenMenu] = useState(false);
+    const menuRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect (() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+                setOpenMenu(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
 
     const style = {
         transform: CSS.Transform.toString(transform),
@@ -37,6 +49,7 @@ const TaskCard: React.FC<{task: Task}> = ({ task }) => {
             className={`${styles.card} ${isDragging ? styles.dragging : ""}`}
             aria-label={`Task: ${task.title}`}
             >
+                {/* Drag Handle */}
                 <button
                     className={styles.dragHandle}
                     {...listeners}
@@ -48,6 +61,14 @@ const TaskCard: React.FC<{task: Task}> = ({ task }) => {
 
                     <div className ={ styles.content}>
                         <h4 className={styles.title}>{task.title}</h4>
+
+                        <button
+                            className={styles.menuButton}
+                            onClick={() => setOpenMenu((prev) => !prev)}
+                            aria-label="Task options"
+                            >
+                                <FiMoreVertical />
+                            </button>
 
                         {task.description && (
                         <p className={styles.description}>{task.description}</p>
@@ -66,9 +87,31 @@ const TaskCard: React.FC<{task: Task}> = ({ task }) => {
                             {task.priority.charAt(0).toUpperCase() + task.priority.slice(1)}
                         </span>
 
-                        <button className={styles.deleteButton} aria-label="Delete task">
-                            <FiTrash2 />
-                        </button>
+                        {openMenu && (
+                            <div ref={menuRef} className={styles.menu}>
+                                <button
+                                    className={styles.menuItem}
+                                    onClick={() => {
+                                        onEdit();
+                                        setOpenMenu(false);
+                                    }}
+                                    >
+                                        <FiEdit2 />
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        className={`${styles.menuItem} ${styles.danger}`}
+                                        onClick={() => {
+                                            onDelete();
+                                            setOpenMenu(false);
+                                        }}
+                                        >
+                                            <FiTrash2 />
+                                            Delete
+                                        </button>
+                                        </div>
+                        )}
 
                     </div>
                     </div>
