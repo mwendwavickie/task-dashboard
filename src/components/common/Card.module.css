@@ -1,0 +1,23 @@
+.card {
+    background: var(--card-bg, #ffffff);
+    border-radius: 12px;
+    padding: 1rem;
+    transition: all 0.25s ease;
+}
+
+.default {
+    border: 1px solid #e5e7eb;
+}
+
+.elevated {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.outlined {
+    border: 2px solid #e5e7eb;
+}
+
+.hoverable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
