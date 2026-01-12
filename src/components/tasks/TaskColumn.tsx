@@ -1,20 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
 import { useDroppable } from "@dnd-kit/core";
 import {
     SortableContext,
     verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import { FiInbox } from "react-icons/fi";
-import TaskCard, { type Task } from "./TaskCard";
+import { FiInbox, FiPlus } from "react-icons/fi";
+import TaskCard  from "./TaskCard";
+import TaskEditor from "./TaskEditor";
+import {type Task, type TaskStatus } from "../../types/Task";
 import styles from "./TaskColumn.module.css";
 
 export interface TaskColumnProps {
-    id: string;
+    id: TaskStatus;
     title: string;
     tasks: Task[];
+    onAddTask: (status: TaskStatus) => void;
+    onEditTask: (task: Task) => void;
+    onDeleteTask: (taskId: string) => void;
 }
 
-const TaskColumn: React.FC<TaskColumnProps> = ({ id, title, tasks,}) => {
+
+
+const TaskColumn: React.FC<TaskColumnProps> = ({ id, title, tasks, onAddTask, onEditTask, onDeleteTask,}) => {
     const { setNodeRef, isOver } = useDroppable({
         id,
     });
@@ -30,8 +37,18 @@ const TaskColumn: React.FC<TaskColumnProps> = ({ id, title, tasks,}) => {
                         {title}
                     </h3>
                     <span className={styles.count}>{tasks.length}</span>
+                
+
+                <button
+                    className={styles.addTaskButton}
+                    onClick={() => onAddTask(id)}
+                    aria-label={`Add task to ${title}`}
+                    >
+                        <FiPlus />
+                    </button>
                 </header>
 
+                {/* Task List */}
                 <SortableContext 
                     items={tasks.map((task) => task.id)}
                     strategy={verticalListSortingStrategy}
@@ -41,10 +58,21 @@ const TaskColumn: React.FC<TaskColumnProps> = ({ id, title, tasks,}) => {
                                 <div className={styles.emptyState}>
                                     <FiInbox />
                                     <p> No tasks here yet.</p>
+                                    <button 
+                                        className={styles.emptyAction}
+                                        onClick={() => onAddTask(id)}
+                                        >
+                                            Add your first task
+                                        </button>
                                     </div>
                             ) : (
                                 tasks.map((task) => (
-                                    <TaskCard key={task.id} task={task} />
+                                    <TaskCard 
+                                        key={task.id} 
+                                        task={task}
+                                        onEdit={() => onEditTask(task)}
+                                        onDelete={() => onDeleteTask(task.id)} 
+                                    />
                                 ))
                             )}
                         </div>
