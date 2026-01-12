@@ -83,6 +83,22 @@ const TaskBoard: React.FC = () => {
         }
     }
 
+    const handleAddTask = (task: Task) => {
+        setTasks((prev) => [...prev, task]);
+    };
+    
+    const handleEditTask = (updated: Task) => {
+        setTasks((prev) =>
+        prev.map((t) => (t.id === updated.id ? updated : t))
+        );
+    };
+    
+    const handleDeleteTask = (id: string) => {
+        setTasks((prev) => prev.filter((t) => t.id !== id));
+    };
+    
+
+
     return (
         <DndContext 
         sensors={sesnsors}
@@ -92,11 +108,13 @@ const TaskBoard: React.FC = () => {
             <section className={styles.board}>
                 {COLUMNS.map((column) => (
                     <TaskColumn
-                    key={column.id}
                     id={column.id}
                     title={column.title}
                     tasks={tasks.filter((t) => t.status === column.id)}
-                    />
+                    onAdd={handleAddTask}
+                    onEdit={handleEditTask}
+                    onDelete={handleDeleteTask}
+                />                  
                 ))}
             </section>
         </DndContext>
