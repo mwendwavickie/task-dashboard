@@ -1,0 +1,31 @@
+.editor {
+    background: #f8fafc;
+    padding: 0.75rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input,
+.select {
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+.save {
+    background: #10b981;
+    color: white;
+    border-radius: 8px;
+    padding: 0.4rem 0.75rem;
+}
+.cancel {
+    background: transparent;
+    color: #64748b;
+}
