@@ -61,26 +61,35 @@ const handleLogout = () => {
     // TODO: integrate Firebase logout
 };
 
-/**
- * Reusable navigation renderer
- */
+/* Reusable navigation renderer
+*/
 const renderNavItems = (items: NavItem[]) =>
-    items.map(({ path, label, icon, exact }) => (
-    <li key={path} className={styles.navItem}>
-        <NavLink
-        to={path}
-        className={({ isActive }) =>
-            `${styles.navLink} ${
-            isActiveRoute(path, exact) ? styles.active : ""
-            }`
-        }
-        title={isCollapsed ? label : undefined}
-        >
+items.map(({ path, label, icon, exact }) => (
+<li key={path} className={styles.navItem}>
+    <NavLink
+    to={path}
+    className={() =>
+        `${styles.navLink} ${
+        isActiveRoute(path, exact) ? styles.active : ""
+        }`
+    }
+    >
+    {/* 🔹 Tooltip wrapper added HERE */}
+    <span className={styles.iconWrapper}>
         <span className={styles.navIcon}>{icon}</span>
-        {!isCollapsed && <span className={styles.navLabel}>{label}</span>}
-        </NavLink>
-    </li>
-    ));
+
+        {/* 🔹 Tooltip text (only visible when collapsed) */}
+        {isCollapsed && (
+        <span className={styles.tooltip}>{label}</span>
+        )}
+    </span>
+
+    {!isCollapsed && (
+        <span className={styles.navLabel}>{label}</span>
+    )}
+    </NavLink>
+</li>
+));
 
 return (
     <aside
@@ -127,19 +136,27 @@ return (
 
             {/* Logout Button */}
             <li className={styles.navItem}>
-            <button
-                className={`${styles.navLink} ${styles.logoutButton}`}
-                onClick={handleLogout}
-                title={isCollapsed ? "Logout" : undefined}
-            >
-                <span className={styles.navIcon}>
-                <FiLogOut />
-                </span>
-                {!isCollapsed && (
-                <span className={styles.navLabel}>Logout</span>
-                )}
-            </button>
-            </li>
+                <button
+                    className={`${styles.navLink} ${styles.logoutButton}`}
+                    onClick={handleLogout}
+                >
+                    {/* 🔹 Tooltip wrapper added HERE */}
+                    <span className={styles.iconWrapper}>
+                    <span className={styles.navIcon}>
+                        <FiLogOut />
+                    </span>
+
+                    {isCollapsed && (
+                        <span className={styles.tooltip}>Logout</span>
+                    )}
+                    </span>
+
+                    {!isCollapsed && (
+                    <span className={styles.navLabel}>Logout</span>
+                    )}
+                </button>
+                </li>
+
         </ul>
         </nav>
     </div>
