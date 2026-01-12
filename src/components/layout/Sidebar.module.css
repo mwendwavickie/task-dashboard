@@ -158,6 +158,40 @@ color: inherit;
 .navLabel {
 white-space: nowrap;
 }
+/* ================================
+Tooltip (Collapsed Sidebar)
+================================ */
+.iconWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Tooltip bubble */
+.tooltip {
+    position: absolute;
+    left: 52px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #047857;
+    color: #ffffff;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+/* Show tooltip on hover */
+.navLink:hover .tooltip,
+.logoutButton:hover .tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(4px);
+}
 
 /* ================================
     Footer / Logout
