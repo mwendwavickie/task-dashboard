@@ -1,0 +1,320 @@
+/* Green Design System Variables */
+:root {
+    --green-50: #f0fdf4;
+    --green-100: #dcfce7;
+    --green-200: #bbf7d0;
+    --green-300: #86efac;
+    --green-400: #4ade80;
+    --green-500: #22c55e;
+    --green-600: #16a34a;
+    --green-700: #15803d;
+    --green-800: #166534;
+    --green-900: #14532d;
+
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-light: #94a3b8;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(34, 197, 94, 0.15);
+}
+
+/* Header Layout */
+.header {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(135deg, var(--green-50), var(--bg-card));
+    border-bottom: 1px solid var(--green-200);
+    box-shadow: var(--shadow-sm);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 40;
+    transition: left 0.3s ease;
+}
+
+.sidebarCollapsed {
+    left: 80px;
+}
+
+/* Left Section */
+.leftSection {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex: 1;
+}
+
+.welcomeSection {
+    min-width: 200px;
+}
+
+.greeting {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.userName {
+    margin-left: 6px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--green-500), var(--green-700));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Search Bar */
+.searchContainer {
+    position: relative;
+    max-width: 460px;
+    flex: 1;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--green-500);
+    pointer-events: none;
+}
+
+.searchInput {
+    width: 70%;
+    height: 48px;
+    padding: 0 44px 0 48px;
+    border-radius: 50px;
+    border: 2px solid var(--green-200);
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: white;
+    color: var(--text-primary);
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow-md);
+}
+
+.searchInput:focus {
+    outline: none;
+    border-color: var(--green-500);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+}
+
+.searchInput::placeholder {
+    color: var(--text-light);
+}
+
+.clearSearch {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: red;
+    border: none;
+    border-radius: 10%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--green-700);
+    transition: all 0.2s ease;
+}
+
+.clearSearch:hover {
+    background: var(--green-200);
+}
+
+/* Right Section */
+.rightSection {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Icon Buttons */
+.iconButton {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: white;
+    border: 2px solid var(--green-200);
+    color: var(--green-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.headerIcon {
+    font-size: 1.25rem;
+}
+
+.iconButton:hover {
+    background: var(--green-100);
+    border-color: var(--green-500);
+    box-shadow: var(--shadow-md);
+}
+
+.active {
+    background: var(--green-100);
+    border-color: var(--green-500);
+}
+
+/* Notifications */
+.notificationWrapper {
+    position: relative;
+}
+
+.notificationBadge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-500), var(--green-700));
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notificationDropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 300px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--green-200);
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+    padding: 12px;
+    z-index: 50;
+}
+
+.dropdownTitle {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.notificationItem {
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.notificationItem:hover {
+    background: var(--green-50);
+}
+
+.unread {
+    font-weight: 600;
+}
+
+.read {
+    color: var(--text-secondary);
+}
+
+/* Profile */
+.profileWrapper {
+    position: relative;
+}
+
+.profileButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--green-500), var(--green-700));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    position: relative;
+}
+
+.avatarInitials {
+    font-size: 0.9rem;
+}
+
+.onlineIndicator {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    background: var(--green-500);
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.profileDropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 240px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--green-200);
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+    padding: 14px;
+    z-index: 50;
+}
+
+.profileInfo {
+    margin-bottom: 12px;
+}
+
+.profileInfo strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.profileInfo span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.profileDropdown button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.85rem;
+}
+
+.profileDropdown button:hover {
+    background: var(--green-50);
+    color: var(--green-700);
+}
+
+/* Backdrop */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 30;
+}
