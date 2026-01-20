@@ -62,7 +62,7 @@ const TaskColumn: React.FC<TaskColumnProps> = ({ id, title, tasks, onAddTask, on
                                         className={styles.emptyAction}
                                         onClick={() => onAddTask(id)}
                                         >
-                                            Add your first task
+                                            Add your task
                                         </button>
                                     </div>
                             ) : (
