@@ -10,6 +10,7 @@ import {
 import { arrayMove } from '@dnd-kit/sortable';
 
 import TaskColumn from './TaskColumn';
+import TaskEditor from './TaskEditor';
 import {type Task, type TaskStatus } from '../../types/Task';
 import styles from './TaskBoard.module.css';
 
@@ -21,8 +22,30 @@ const COLUMNS: { id:TaskStatus; title: string} [] = [
     {id: 'done', title: 'Done'},
 ];
 
-const TaskBoard: React.FC = () => {
+interface Props {
+    tasks: Task[];
+    onEditTask: (task: Task) => void;
+}
+
+const TaskBoard: React.FC<Props> = ({ onEditTask }) => {
     const [tasks, setTasks] = useState<Task[]>([]);
+
+    const [editorOpen, setEditorOpen] = useState(false);
+    const [editingTask, setEditingTask] = useState<Task | null>(null);
+    const [activeStatus, setActiveStatus] = useState<TaskStatus>("todo");
+
+        const openNewTask = (status: TaskStatus) => {
+            setActiveStatus(status);
+            setEditingTask(null);
+            setEditorOpen(true);
+        };
+
+        const openEditTask = (task: Task) => {
+            setEditingTask(task);
+            setActiveStatus(task.status);
+            setEditorOpen(true);
+        };
+
     //configure drag sensors
     const sesnsors = useSensors(
         useSensor(PointerSensor, { activationConstraint: { distance: 5},
@@ -111,12 +134,24 @@ const TaskBoard: React.FC = () => {
                     id={column.id}
                     title={column.title}
                     tasks={tasks.filter((t) => t.status === column.id)}
-                    onAdd={handleAddTask}
-                    onEdit={handleEditTask}
-                    onDelete={handleDeleteTask}
+                    onAddTask={openNewTask}
+                    onEditTask={openEditTask}
+                    onDeleteTask={handleDeleteTask}
                 />                  
                 ))}
             </section>
+
+            <TaskEditor
+                open={editorOpen}
+                initialTask={editingTask}
+                status={activeStatus}
+                onSave={editingTask ? handleEditTask : handleAddTask}
+                onDelete={handleDeleteTask}
+                onClose={() => setEditorOpen(false)}
+            />
+
+
+
         </DndContext>
     );
     
