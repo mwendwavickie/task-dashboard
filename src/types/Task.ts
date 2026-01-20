@@ -9,4 +9,6 @@ export interface Task {
     description?: string;
     priority: TaskPriority;
     status: TaskStatus;
+    dueDate?: string;
+    createdAt: number;
 }
