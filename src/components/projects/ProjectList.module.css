@@ -1,0 +1,15 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, ifr));
+    gap: 20px;
+}
+.empty {
+    padding: 2rem;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+[data-theme='dark'] .empty {
+    color: #94a3b8;
+}
