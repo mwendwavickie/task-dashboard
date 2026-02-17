@@ -1,0 +1,20 @@
+.card {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Dark */
+[data-theme="dark"] .card {
+  background: #020617;
+}
+[data-theme="dark"] .title {
+  color: #f8fafc;
+}

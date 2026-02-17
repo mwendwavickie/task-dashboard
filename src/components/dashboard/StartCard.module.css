@@ -1,0 +1,32 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.icon {
+  font-size: 2rem;
+  color: var(--green-main);
+}
+
+.value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.title {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Dark */
+[data-theme="dark"] .card {
+  background: #020617;
+}
+[data-theme="dark"] .value {
+  color: #f8fafc;
+}
